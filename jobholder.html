@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Job Board Application</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 800px;
+            margin: 40px auto;
+            background: #fff;
+            padding: 30px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            border-radius: 8px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        #searchInput {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 25px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+
+        .job-list {
+            margin-bottom: 30px;
+        }
+
+        .job {
+            background: #e9ecef;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+        }
+
+        .job h3 {
+            margin: 0;
+            color: #007BFF;
+        }
+
+        .job p {
+            margin: 5px 0;
+        }
+
+        .no-jobs {
+            text-align: center;
+            color: #999;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Job Board</h1>
+
+    <!-- 🔍 Search bar -->
+    <input type="text" id="searchInput" placeholder="Search by qualification, job title, company, or location">
+
+    <!-- 🧾 Job listings -->
+    <div class="job-list" id="jobList">
+        <!-- Jobs will appear here -->
+    </div>
+</div>
+
+<script>
+    const jobList = document.getElementById('jobList');
+    const searchInput = document.getElementById('searchInput');
+
+    // 📄 Job data with qualifications
+    let jobs = [
+        {
+            title: "Frontend Developer",
+            company: "WebTech",
+            location: "Remote",
+            description: "Build modern UI with React. Qualification: BTech in Computer Science or equivalent."
+        },
+        {
+            title: "Backend Developer",
+            company: "DataSoft",
+            location: "New York",
+            description: "Work with Node.js and databases. Qualification: BSc/BTech in IT, knowledge of MongoDB, SQL."
+        },
+        {
+            title: "HR Executive",
+            company: "PeopleFirst",
+            location: "Mumbai",
+            description: "Experience in recruitment and employee engagement. Qualification: MBA in HR or related field."
+        },
+        {
+            title: "IT Recruiter",
+            company: "TalentHunt",
+            location: "Remote",
+            description: "Hiring developers for IT companies. Qualification: MBA/PGDM in HR, understanding of tech roles."
+        },
+        {
+            title: "Data Analyst",
+            company: "InsightData",
+            location: "Bangalore",
+            description: "Analyze business data using Python, Excel. Qualification: BSc in Statistics/Maths, knowledge of SQL."
+        },
+        {
+            title: "System Administrator",
+            company: "NetSecure",
+            location: "Chennai",
+            description: "Manage server and network systems. Qualification: BCA or Diploma in Networking, CCNA certified preferred."
+        },
+        {
+            title: "Technical Support Engineer",
+            company: "SupportGuru",
+            location: "Hyderabad",
+            description: "Provide L1/L2 tech support to clients. Qualification: BSc/BCA or equivalent, good communication skills."
+        },
+        {
+            title: "Software Tester",
+            company: "BugTrack",
+            location: "Pune",
+            description: "Manual and automated testing. Qualification: BTech/BE, ISTQB certification preferred."
+        },
+        {
+            title: "UI/UX Designer",
+            company: "CreativeMinds",
+            location: "Remote",
+            description: "Design user-friendly interfaces. Qualification: Any graduate with UI/UX certification or experience."
+        },
+        {
+            title: "DevOps Engineer",
+            company: "CloudOps",
+            location: "Bangalore",
+            description: "Manage CI/CD pipelines. Qualification: BTech in IT, experience with Docker, Jenkins, AWS."
+        }
+    ];
+
+    // 📋 Display jobs
+    function displayJobs(filteredJobs = jobs) {
+        jobList.innerHTML = '';
+
+        if (filteredJobs.length === 0) {
+            jobList.innerHTML = '<p class="no-jobs">No matching jobs found.</p>';
+            return;
+        }
+
+        filteredJobs.forEach((job) => {
+            const jobDiv = document.createElement('div');
+            jobDiv.className = 'job';
+
+            jobDiv.innerHTML = `
+                <h3>${job.title}</h3>
+                <p><strong>Company:</strong> ${job.company}</p>
+                <p><strong>Location:</strong> ${job.location}</p>
+                <p>${job.description}</p>
+            `;
+
+            jobList.appendChild(jobDiv);
+        });
+    }
+
+    // 🔍 Search jobs
+    searchInput.addEventListener('input', function () {
+        const query = this.value.toLowerCase();
+        const filtered = jobs.filter(job =>
+            job.title.toLowerCase().includes(query) ||
+            job.company.toLowerCase().includes(query) ||
+            job.location.toLowerCase().includes(query) ||
+            job.description.toLowerCase().includes(query)
+        );
+        displayJobs(filtered);
+    });
+
+    // 🚀 Initial render
+    displayJobs();
+</script>
+
+</body>
+</html>
